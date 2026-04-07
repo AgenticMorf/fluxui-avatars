@@ -33,7 +33,7 @@ arch('the storage interface is implemented by both adapters')
 
 arch('the Livewire component uses file uploads')
     ->expect(AvatarManager::class)
-    ->toUse(\Livewire\WithFileUploads::class);
+    ->toUse(Livewire\WithFileUploads::class);
 
 arch('InitialsGenerator has no dependencies on external packages')
     ->expect(InitialsGenerator::class)

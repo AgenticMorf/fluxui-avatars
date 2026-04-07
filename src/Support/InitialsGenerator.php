@@ -23,7 +23,7 @@ final class InitialsGenerator
 
         $words = preg_split('/\s+/', $name);
 
-        if ($words === false || count($words) === 0) {
+        if ($words === false) {
             return '';
         }
 

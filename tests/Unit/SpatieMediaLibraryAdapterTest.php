@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use AgenticMorf\FluxuiAvatar\Adapters\SpatieMediaLibraryAdapter;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Http\UploadedFile;
 
 test('it throws a RuntimeException when spatie/laravel-medialibrary is not installed', function (): void {
     $adapter = new SpatieMediaLibraryAdapter('avatars');
@@ -13,10 +12,10 @@ test('it throws a RuntimeException when spatie/laravel-medialibrary is not insta
     // If Spatie IS installed, expect an InvalidArgumentException instead
     if (interface_exists('Spatie\\MediaLibrary\\HasMedia')) {
         expect(fn () => $adapter->getUrl($model))
-            ->toThrow(\InvalidArgumentException::class);
+            ->toThrow(InvalidArgumentException::class);
     } else {
         expect(fn () => $adapter->getUrl($model))
-            ->toThrow(\RuntimeException::class);
+            ->toThrow(RuntimeException::class);
     }
 });
 
@@ -29,7 +28,7 @@ test('it throws InvalidArgumentException when model does not implement HasMedia'
     $model = new class extends Model {};
 
     expect(fn () => $adapter->getUrl($model))
-        ->toThrow(\InvalidArgumentException::class);
+        ->toThrow(InvalidArgumentException::class);
 });
 
 test('it returns null when no media exists', function (): void {
@@ -37,13 +36,14 @@ test('it returns null when no media exists', function (): void {
         $this->markTestSkipped('spatie/laravel-medialibrary is not installed.');
     }
 
-    /** @var class-string<\Spatie\MediaLibrary\HasMedia> $hasMedia */
+    /** @var class-string<Spatie\MediaLibrary\HasMedia> $hasMedia */
     $hasMedia = 'Spatie\\MediaLibrary\\HasMedia';
 
     $adapter = new SpatieMediaLibraryAdapter('avatars');
 
-    $model = new class extends Model implements \Spatie\MediaLibrary\HasMedia {
-        use \Spatie\MediaLibrary\InteractsWithMedia;
+    $model = new class extends Model implements Spatie\MediaLibrary\HasMedia
+    {
+        use Spatie\MediaLibrary\InteractsWithMedia;
 
         public function getFirstMediaUrl(string $collectionName = 'default', string $conversionName = ''): string
         {
@@ -66,8 +66,9 @@ test('it returns a url when media exists', function (): void {
 
     $adapter = new SpatieMediaLibraryAdapter('avatars');
 
-    $model = new class extends Model implements \Spatie\MediaLibrary\HasMedia {
-        use \Spatie\MediaLibrary\InteractsWithMedia;
+    $model = new class extends Model implements Spatie\MediaLibrary\HasMedia
+    {
+        use Spatie\MediaLibrary\InteractsWithMedia;
 
         public function getFirstMediaUrl(string $collectionName = 'default', string $conversionName = ''): string
         {
@@ -88,8 +89,9 @@ test('it calls clearMediaCollection on delete', function (): void {
         $this->markTestSkipped('spatie/laravel-medialibrary is not installed.');
     }
 
-    $model = new class extends Model implements \Spatie\MediaLibrary\HasMedia {
-        use \Spatie\MediaLibrary\InteractsWithMedia;
+    $model = new class extends Model implements Spatie\MediaLibrary\HasMedia
+    {
+        use Spatie\MediaLibrary\InteractsWithMedia;
 
         public bool $cleared = false;
 

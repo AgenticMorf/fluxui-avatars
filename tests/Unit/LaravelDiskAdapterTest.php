@@ -11,9 +11,10 @@ beforeEach(function (): void {
     Storage::fake('local');
 });
 
-function makeDiskModel(string|null $avatarPath = null): Model
+function makeDiskModel(?string $avatarPath = null): Model
 {
-    $model = new class extends Model {
+    $model = new class extends Model
+    {
         protected $table = 'users';
 
         public ?string $avatar_path = null;

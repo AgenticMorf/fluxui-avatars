@@ -14,7 +14,8 @@ beforeEach(function (): void {
 
 function makeAuthUser(): Model
 {
-    $model = new class extends \Illuminate\Foundation\Auth\User {
+    $model = new class extends Illuminate\Foundation\Auth\User
+    {
         protected $table = 'users';
 
         public ?string $avatar_path = null;
@@ -51,7 +52,7 @@ test('it mounts and resolves current avatar url', function (): void {
     $user = makeAuthUser();
     $this->actingAs($user);
 
-    Livewire::test(\AgenticMorf\FluxuiAvatar\Livewire\AvatarManager::class)
+    Livewire::test(AgenticMorf\FluxuiAvatar\Livewire\AvatarManager::class)
         ->assertSet('currentAvatarUrl', null);
 });
 
@@ -59,7 +60,7 @@ test('it renders the avatar-manager view', function (): void {
     $user = makeAuthUser();
     $this->actingAs($user);
 
-    Livewire::test(\AgenticMorf\FluxuiAvatar\Livewire\AvatarManager::class)
+    Livewire::test(AgenticMorf\FluxuiAvatar\Livewire\AvatarManager::class)
         ->assertViewIs('fluxui-avatar::livewire.avatar-manager');
 });
 
@@ -69,7 +70,7 @@ test('it validates that only images are allowed', function (): void {
 
     $pdf = UploadedFile::fake()->create('document.pdf', 100, 'application/pdf');
 
-    Livewire::test(\AgenticMorf\FluxuiAvatar\Livewire\AvatarManager::class)
+    Livewire::test(AgenticMorf\FluxuiAvatar\Livewire\AvatarManager::class)
         ->set('photo', $pdf)
         ->assertHasErrors(['photo' => 'image']);
 });
@@ -83,7 +84,7 @@ test('it validates that the file does not exceed max size', function (): void {
     // Create a file that exceeds the 1KB limit
     $largeFile = UploadedFile::fake()->image('avatar.jpg')->size(10);
 
-    Livewire::test(\AgenticMorf\FluxuiAvatar\Livewire\AvatarManager::class)
+    Livewire::test(AgenticMorf\FluxuiAvatar\Livewire\AvatarManager::class)
         ->set('photo', $largeFile)
         ->assertHasErrors(['photo' => 'max']);
 });
@@ -100,7 +101,7 @@ test('it calls store on the storage interface when a valid photo is uploaded', f
 
     $image = UploadedFile::fake()->image('avatar.jpg', 100, 100)->size(100);
 
-    Livewire::test(\AgenticMorf\FluxuiAvatar\Livewire\AvatarManager::class)
+    Livewire::test(AgenticMorf\FluxuiAvatar\Livewire\AvatarManager::class)
         ->set('photo', $image)
         ->assertHasNoErrors(['photo']);
 });
@@ -115,7 +116,7 @@ test('it calls delete on removePhoto', function (): void {
 
     $this->app->instance(AvatarStorageInterface::class, $mockStorage);
 
-    Livewire::test(\AgenticMorf\FluxuiAvatar\Livewire\AvatarManager::class)
+    Livewire::test(AgenticMorf\FluxuiAvatar\Livewire\AvatarManager::class)
         ->call('removePhoto')
         ->assertSet('currentAvatarUrl', null);
 });

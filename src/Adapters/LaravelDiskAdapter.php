@@ -34,7 +34,9 @@ final class LaravelDiskAdapter implements AvatarStorageInterface
         $this->deleteOldFile($model);
 
         $extension = $file->getClientOriginalExtension();
-        $filename = $model->getKey().'.'.$extension;
+        /** @var int|string $key */
+        $key = $model->getKey();
+        $filename = $key.'.'.$extension;
         $path = $file->storeAs($this->directory, $filename, ['disk' => $this->disk]);
 
         $model->setAttribute($this->column, $path);

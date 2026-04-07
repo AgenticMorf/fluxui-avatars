@@ -49,17 +49,11 @@ class AvatarManager extends Component
 
         /** @var \Livewire\Features\SupportFileUploads\TemporaryUploadedFile $file */
         $file = $this->photo;
-        $uploadedFile = $file->getRealPath() !== false
-            ? new \Illuminate\Http\UploadedFile(
-                $file->getRealPath(),
-                $file->getClientOriginalName(),
-                $file->getMimeType(),
-            )
-            : null;
-
-        if ($uploadedFile === null) {
-            return;
-        }
+        $uploadedFile = new \Illuminate\Http\UploadedFile(
+            $file->getRealPath(),
+            $file->getClientOriginalName(),
+            $file->getMimeType(),
+        );
 
         $this->storage->store($user, $uploadedFile);
         $this->currentAvatarUrl = $this->storage->getUrl($user);
@@ -100,10 +94,13 @@ class AvatarManager extends Component
 
     public function render(): \Illuminate\View\View
     {
-        return view('fluxui-avatar::livewire.avatar-manager');
+        /** @var view-string $viewName */
+        $viewName = 'fluxui-avatar::livewire.avatar-manager';
+
+        return view($viewName);
     }
 
-    private function getAuthenticatedUser(): Authenticatable|null
+    private function getAuthenticatedUser(): ?Authenticatable
     {
         return Auth::user();
     }

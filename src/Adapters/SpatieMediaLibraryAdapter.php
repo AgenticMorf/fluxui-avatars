@@ -7,6 +7,8 @@ namespace AgenticMorf\FluxuiAvatar\Adapters;
 use AgenticMorf\FluxuiAvatar\Contracts\AvatarStorageInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
+use InvalidArgumentException;
+use RuntimeException;
 
 final class SpatieMediaLibraryAdapter implements AvatarStorageInterface
 {
@@ -44,13 +46,13 @@ final class SpatieMediaLibraryAdapter implements AvatarStorageInterface
         $hasMediaInterface = 'Spatie\\MediaLibrary\\HasMedia';
 
         if (! interface_exists($hasMediaInterface)) {
-            throw new \RuntimeException(
+            throw new RuntimeException(
                 'spatie/laravel-medialibrary is not installed. Run: composer require spatie/laravel-medialibrary'
             );
         }
 
         if (! ($model instanceof $hasMediaInterface)) {
-            throw new \InvalidArgumentException(
+            throw new InvalidArgumentException(
                 sprintf(
                     'Model [%s] must implement [%s] to use the Spatie Media Library adapter.',
                     $model::class,

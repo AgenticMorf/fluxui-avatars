@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use AgenticMorf\FluxuiAvatar\FluxuiAvatarServiceProvider;
 use AgenticMorf\FluxuiAvatar\Adapters\LaravelDiskAdapter;
 use AgenticMorf\FluxuiAvatar\Adapters\SpatieMediaLibraryAdapter;
 use AgenticMorf\FluxuiAvatar\Contracts\AvatarStorageInterface;
@@ -24,7 +23,7 @@ test('it binds the spatie adapter when driver is spatie', function (): void {
 });
 
 test('it registers the avatar-manager Livewire component', function (): void {
-    expect(\Livewire\Livewire::exists('avatar-manager'))->toBeTrue();
+    expect(Livewire\Livewire::exists('avatar-manager'))->toBeTrue();
 });
 
 test('the view namespace fluxui-avatar is registered', function (): void {

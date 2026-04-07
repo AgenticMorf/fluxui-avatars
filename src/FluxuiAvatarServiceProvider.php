@@ -27,12 +27,12 @@ final class FluxuiAvatarServiceProvider extends ServiceProvider
 
             return match ($driver) {
                 'spatie' => new SpatieMediaLibraryAdapter(
-                    collectionName: (string) config('fluxui-avatar.spatie_collection_name', 'avatars'),
+                    collectionName: config()->string('fluxui-avatar.spatie_collection_name', 'avatars'),
                 ),
                 default => new LaravelDiskAdapter(
-                    disk: (string) config('fluxui-avatar.disk', 'public'),
-                    directory: (string) config('fluxui-avatar.directory', 'avatars'),
-                    column: (string) config('fluxui-avatar.column', 'avatar_path'),
+                    disk: config()->string('fluxui-avatar.disk', 'public'),
+                    directory: config()->string('fluxui-avatar.directory', 'avatars'),
+                    column: config()->string('fluxui-avatar.column', 'avatar_path'),
                 ),
             };
         });
