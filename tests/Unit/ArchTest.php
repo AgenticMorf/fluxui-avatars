@@ -21,7 +21,7 @@ arch('all classes are final or abstract')
     ->classes()
     ->toBeFinal()
     ->ignoring([
-        'AgenticMorf\\FluxuiAvatar\\Livewire\\AvatarManager',
+        AvatarManager::class,
     ]);
 
 arch('the storage interface is implemented by both adapters')

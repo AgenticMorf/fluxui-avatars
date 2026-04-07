@@ -1,5 +1,6 @@
 <div>
     {{-- Current Avatar Preview --}}
+    @php $authUser = auth()->user(); @endphp
     <div class="flex items-center gap-4 mb-4">
         @if ($currentAvatarUrl)
             <img
@@ -9,13 +10,13 @@
             />
         @else
             <div class="w-16 h-16 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 text-xl font-semibold">
-                {{ auth()->user()?->name ? \AgenticMorf\FluxuiAvatar\Support\InitialsGenerator::fromName(auth()->user()->name) : '?' }}
+                {{ $authUser?->name ? \AgenticMorf\FluxuiAvatar\Support\InitialsGenerator::fromName($authUser->name) : '?' }}
             </div>
         @endif
 
         <div>
             <p class="text-sm font-medium text-gray-900 dark:text-white">
-                {{ auth()->user()?->name ?? __('User') }}
+                {{ $authUser?->name ?? __('User') }}
             </p>
             <p class="text-xs text-gray-500 dark:text-gray-400">
                 @if ($currentAvatarUrl)

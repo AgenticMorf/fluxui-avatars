@@ -9,6 +9,8 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     strategy:
       fail-fast: true
@@ -36,6 +38,8 @@ jobs:
 
   static:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     name: Static Analysis
 
     steps:
@@ -57,6 +61,8 @@ jobs:
 
   style:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     name: Code Style
 
     steps:

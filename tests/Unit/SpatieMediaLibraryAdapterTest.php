@@ -18,7 +18,7 @@ test('it throws a RuntimeException when spatie/laravel-medialibrary is not insta
         expect(fn () => $adapter->getUrl($model))
             ->toThrow(\RuntimeException::class);
     }
-})->skip(fn () => false, 'Always run — checks correct exception type');
+});
 
 test('it throws InvalidArgumentException when model does not implement HasMedia', function (): void {
     if (! interface_exists('Spatie\\MediaLibrary\\HasMedia')) {
@@ -88,15 +88,10 @@ test('it calls clearMediaCollection on delete', function (): void {
         $this->markTestSkipped('spatie/laravel-medialibrary is not installed.');
     }
 
-    $cleared = false;
-
-    $model = new class ($cleared) extends Model implements \Spatie\MediaLibrary\HasMedia {
+    $model = new class extends Model implements \Spatie\MediaLibrary\HasMedia {
         use \Spatie\MediaLibrary\InteractsWithMedia;
 
-        public function __construct(public bool &$cleared)
-        {
-            parent::__construct();
-        }
+        public bool $cleared = false;
 
         public function getFirstMediaUrl(string $collectionName = 'default', string $conversionName = ''): string
         {
@@ -114,5 +109,5 @@ test('it calls clearMediaCollection on delete', function (): void {
     $adapter = new SpatieMediaLibraryAdapter('avatars');
     $adapter->delete($model);
 
-    expect($cleared)->toBeTrue();
+    expect($model->cleared)->toBeTrue();
 });

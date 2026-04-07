@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use AgenticMorf\FluxuiAvatar\Contracts\AvatarStorageInterface;
-use AgenticMorf\FluxuiAvatar\FluxuiAvatarServiceProvider;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;

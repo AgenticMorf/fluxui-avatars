@@ -12,7 +12,7 @@ use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
-final class AvatarManager extends Component
+class AvatarManager extends Component
 {
     use WithFileUploads;
 
