@@ -1,0 +1,64 @@
+{
+    "name": "agenticmorf/fluxui-avatar",
+    "description": "A drop-in, highly configurable Avatar Manager for Laravel applications using Livewire 4 and Flux UI.",
+    "keywords": ["laravel", "livewire", "flux-ui", "avatar", "file-upload"],
+    "homepage": "https://github.com/AgenticMorf/fluxui-avatars",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "AgenticMorf",
+            "email": "hello@agenticmorf.dev",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/support": "^11.0",
+        "illuminate/filesystem": "^11.0",
+        "livewire/livewire": "^4.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "*",
+        "laravel/pint": "*",
+        "livewire/livewire": "^4.0",
+        "orchestra/testbench": "*",
+        "pestphp/pest": "*",
+        "pestphp/pest-plugin-arch": "*",
+        "pestphp/pest-plugin-laravel": "*",
+        "phpstan/phpstan": "*"
+    },
+    "suggest": {
+        "spatie/laravel-medialibrary": "Required when using the spatie driver."
+    },
+    "autoload": {
+        "psr-4": {
+            "AgenticMorf\\FluxuiAvatar\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AgenticMorf\\FluxuiAvatar\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest",
+        "test-coverage": "vendor/bin/pest --coverage",
+        "format": "vendor/bin/pint",
+        "analyse": "vendor/bin/phpstan analyse"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "AgenticMorf\\FluxuiAvatar\\FluxuiAvatarServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}

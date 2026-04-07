@@ -1,0 +1,46 @@
+# Cursor Rules for agenticmorf/fluxui-avatar
+
+## Strict Typing
+- Every PHP file MUST start with `<?php` followed immediately by `declare(strict_types=1);`
+- All method return types MUST be declared
+- All parameter types MUST be declared
+- Avoid `mixed` type; only use when genuinely unavoidable and add a comment explaining why
+
+## Code Style (Pint/PSR-12)
+- Use constructor property promotion for simple DI
+- Use `readonly` properties where values should not change after construction
+- Prefer `match` expressions over `if/elseif` chains for multiple branches
+- Imports: one per line, alphabetically sorted within each group (PHP built-ins, then vendor, then local)
+- Maximum line length: 120 characters
+
+## DRY & KISS Principles
+- If logic is repeated more than twice, extract it into a method or class
+- Prefer named constructors or static factory methods over complex constructors
+- Each class should have a single responsibility (SRP)
+- Avoid over-engineering: solve the problem at hand, not hypothetical future problems
+
+## Testing (PestPHP Only)
+- ALL tests must use PestPHP function syntax — NEVER class-based PHPUnit
+- Every new feature or bug fix must have a corresponding test
+- Test files go in `tests/Unit/` (pure PHP) or `tests/Feature/` (with Laravel/Livewire)
+- Use `beforeEach()` for test setup
+- Mock external dependencies (Storage, Media Library) using `Mockery`
+
+## Livewire 4 Rules
+- ALWAYS use `boot(Service $service): void` for dependency injection, NOT `mount()`
+- Use `#[Validate]` attribute OR `protected function rules(): array` — never `$this->validate()` without a rules definition
+- Use `wire:model.live` for real-time updates, NOT `wire:model.lazy`
+- Component names are SINGULAR: `AvatarManager`, registered as `avatar-manager`
+
+## Forbidden
+- NEVER use `dd()`, `dump()`, `ray()`, `var_dump()`, or `print_r()` in source files
+- NEVER commit `.env`, `vendor/`, or `storage/` directories
+- NEVER use Livewire v2/v3 syntax
+- NEVER hard-code storage paths — always use config values
+- NEVER break the view namespace overloading in `FluxuiAvatarServiceProvider::overloadFluxViews()`
+
+## File Naming
+- PHP classes: `PascalCase.php`
+- Blade views: `kebab-case.blade.php`
+- Config keys: `snake_case`
+- Test files: mirror the class under test with `Test` suffix (e.g., `LaravelDiskAdapterTest.php`)
