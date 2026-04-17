@@ -22,10 +22,11 @@
         "laravel/pint": "*",
         "livewire/livewire": "^4.0",
         "orchestra/testbench": "*",
-        "pestphp/pest": "*",
-        "pestphp/pest-plugin-arch": "*",
-        "pestphp/pest-plugin-laravel": "*",
-        "phpstan/phpstan": "*"
+        "pestphp/pest": "^3.0",
+        "pestphp/pest-plugin-arch": "^3.0",
+        "pestphp/pest-plugin-laravel": "^3.0",
+        "phpstan/phpstan": "*",
+        "phpunit/phpunit": "^11.0"
     },
     "suggest": {
         "spatie/laravel-medialibrary": "Required when using the spatie driver."
