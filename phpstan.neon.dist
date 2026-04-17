@@ -1,0 +1,11 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 9
+    paths:
+        - src
+    ignoreErrors:
+        - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Model::getFirstMediaUrl\(\)#'
+        - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Model::addMedia\(\)#'
+        - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Model::clearMediaCollection\(\)#'

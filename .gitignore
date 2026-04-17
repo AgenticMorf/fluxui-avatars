@@ -1,0 +1,11 @@
+/vendor
+/node_modules
+/.phpunit.result.cache
+/.phpunit.cache
+Homestead.json
+Homestead.yaml
+.env
+.phpunit.result.cache
+coverage/
+.php-cs-fixer.cache
+auth.json
