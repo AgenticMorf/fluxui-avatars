@@ -41,6 +41,8 @@ Flux UI provides Blade components under the `flux::` namespace. Key components u
 
 Flux UI registers its views under the `flux` namespace. Laravel resolves namespaced views by searching through all registered paths for that namespace **in registration order**. By calling `$viewFactory->prependNamespace('flux', ...)` in our `ServiceProvider::boot()`, our version of `avatar.blade.php` is checked first.
 
+**Critical:** The shadow view must **not** render `<flux:avatar>` internally — that resolves to the same prepended file and causes infinite recursion. Delegate with `@include('flux::avatar.index', ...)` (Flux’s real template under `stubs/resources/views/flux/avatar/index.blade.php`).
+
 ---
 
 ## 3. Laravel Service Provider Boot Order

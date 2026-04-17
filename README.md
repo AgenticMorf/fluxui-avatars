@@ -145,22 +145,13 @@ $viewFactory->prependNamespace('flux', __DIR__.'/../resources/views/components')
 
 `prependNamespace` inserts our path at the **front** of the namespace's path list, so when Laravel resolves `<flux:avatar />`, it finds our `resources/views/components/avatar.blade.php` first.
 
-Our `avatar.blade.php` resolves the current user's avatar from the configured storage adapter, generates initials if needed, then **delegates** to the original `<flux:avatar>` Blade component with all the correct props set. This means all native Flux UI avatar features (size, shape, variant, fallback) continue to work perfectly.
+Our `avatar.blade.php` resolves the current user's avatar from the configured storage adapter, generates initials if needed, then **delegates** to Flux's real template (`flux::avatar.index` from the `livewire/flux` package). We cannot nest `<flux:avatar>` here: namespace shadowing would resolve to this same file and **recurse infinitely**. Including the vendor view preserves all native Flux UI avatar behavior.
 
 ---
 
 ## Available Props for `<flux:avatar>`
 
-All standard Flux UI avatar props are supported:
-
-| Prop | Type | Description |
-|---|---|---|
-| `src` | `string\|null` | Avatar URL. Auto-resolved if omitted. |
-| `initials` | `string\|null` | Fallback initials. Auto-generated if omitted. |
-| `size` | `string\|null` | `sm`, `md`, `lg`, etc. |
-| `shape` | `string\|null` | `circle` (default) or `square`. |
-| `variant` | `string\|null` | Flux UI variant. |
-| `fallback` | `string\|null` | Final fallback if no src or initials. |
+This package augments Flux's avatar component: when `src` is omitted, it fills the URL (and optionally initials) from the authenticated user. All [Flux Avatar](https://fluxui.dev/components/avatar) props continue to work (`size`, `circle`, `color`, `name`, `icon`, `badge`, `tooltip`, and so on). If you pass `shape="circle"` or `shape="square"`, it is mapped to Flux's `circle` boolean for compatibility with older examples.
 
 ---
 

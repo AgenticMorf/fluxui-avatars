@@ -22,7 +22,7 @@ Your code is **pristine, strictly typed, heavily tested, and highly modular**.
 
 ## Key Invariants — Do NOT Break These
 
-1. **View overloading** — `FluxuiAvatarServiceProvider::overloadFluxViews()` must continue to use `prependNamespace('flux', ...)` so our `avatar.blade.php` shadow the Flux UI component transparently. Never remove this.
+1. **View overloading** — `FluxuiAvatarServiceProvider::overloadFluxViews()` must continue to use `prependNamespace('flux', ...)` so our `avatar.blade.php` shadow the Flux UI component transparently. Never remove this. The shadow must delegate with `@include('flux::avatar.index', ...)` — never nest `<flux:avatar>` (infinite recursion).
 2. **Storage Strategy Pattern** — the `AvatarStorageInterface` must remain the single abstraction layer. `AvatarManager` Livewire component MUST resolve it via dependency injection, never `new LaravelDiskAdapter()`.
 3. **No tight coupling to Spatie** — Spatie Media Library is an optional dev/suggest dependency. Guard every Spatie-specific call with `instanceof HasMedia` checks.
 4. **Final classes** — all classes in `src/` should be `final` (except Livewire components which must be extendable by Livewire internals).
